@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Amazing Vendor — Order (3-Part Form, WhatsApp Both) + Billing Mobile</title>
+  <style>
+    :root{ --primary:#7E57C2; --accent:#F5B14C; --muted:#6b7280; --ink:#111827; --card:#ffffff; --bg:#f7f4ff; --ring:rgba(126,87,194,.25); }
+    *{ box-sizing:border-box }
+    body{ margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:linear-gradient(135deg,var(--bg),#fafbff); color:var(--ink) }
+    header{ padding:28px 16px 0; text-align:center }
+    h1{ margin:0; color:var(--primary); font-weight:900 }
+    p.lead{ margin:.4rem 0 1.2rem; color:var(--muted) }
+    .steps{ display:flex; gap:10px; justify-content:center; margin:8px 0 18px }
+    .step{ display:flex; align-items:center; gap:8px; background:#fff; border:1px solid #eee; padding:8px 12px; border-radius:999px; font-weight:700 }
+    .step .n{ width:24px; height:24px; border-radius:999px; display:inline-grid; place-items:center; background:var(--primary); color:#fff; font-size:12px }
+    main{ max-width:980px; margin:0 auto 40px; padding:16px }
+    .card{ background:var(--card); border:1px solid rgba(0,0,0,.06); border-radius:16px; box-shadow:0 12px 30px rgba(0,0,0,.06); padding:18px; margin-bottom:16px }
+    .card h2{ margin:.2rem 0 1rem; font-size:18px }
+    .grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px }
+    .full{ grid-column:1/-1 }
+    label{ display:block; font-weight:650; margin-bottom:6px }
+    input,select,textarea{ width:100%; padding:11px; border:1px solid #d1d5db; border-radius:12px; outline:none; background:#fff; transition:box-shadow .2s,border-color .2s }
+    input:focus,select:focus,textarea:focus{ border-color:var(--primary); box-shadow:0 0 0 4px var(--ring) }
+    textarea{ min-height:84px; resize:vertical }
+    .paybox{ background:#fafafa; border:1px dashed #e5e7eb; border-radius:12px; padding:12px }
+    .payrow{ display:flex; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px dotted #eee }
+    .payrow:last-child{ border-bottom:0 }
+    .actions{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:flex-end; margin-top:10px }
+    .btn{ padding:12px 16px; border:0; border-radius:12px; font-weight:800; cursor:pointer }
+    .btn.primary{ background:linear-gradient(90deg,var(--accent),#FF69B4); color:#fff }
+    .btn.ghost{ background:#f3f0ff; color:#4a3b8f }
+    .hint{ font-size:12px; color:var(--muted) }
+    .warn{ background:#fff6d6; border:1px solid #ffe08a; border-radius:10px; padding:8px 10px; }
+    footer{ text-align:center; color:#6b7280; font-size:12px; padding:20px 0 36px }
+    .ghost{ display:none }
+    @media (max-width:760px){ .grid{ grid-template-columns:1fr } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AMAZING VENDOR — Simple Order</h1>
+    <p class="lead">3-ধাপে তথ্য দিন · Order Now চাপলেই <b>দুইটি WhatsApp নম্বরে</b> একসাথে যাবে</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span> Amount</div>
+      <div class="step"><span class="n">2</span> Billing</div>
+      <div class="step"><span class="n">3</span> Shipping</div>
+    </div>
+  </header>
+
+  <main>
+    <form id="orderForm">
+      <!-- PART 1: Amount -->
+      <section class="card">
+        <h2>① Amount</h2>
+        <div class="grid">
+          <div class="full">
+            <label for="product">Product Name *</label>
+            <input id="product" required placeholder="e.g., Nike Tech Fleece Tracksuit — Black/XL (2 sets)"/>
+          </div>
+          <div class="full">
+            <label for="amount">Bill Amount (USD) *</label>
+            <input id="amount" type="number" step="0.01" required placeholder="e.g., 320.00"/>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 2: Billing information -->
+      <section class="card">
+        <h2>② Billing Information</h2>
+        <div class="grid">
+          <div class="full">
+            <label for="gateway">Payment Method *</label>
+            <select id="gateway" required>
+              <option value="">Select…</option>
+              <option value="western_union">Western Union</option>
+              <option value="moneygram">MoneyGram</option>
+              <option value="remitly">Remitly</option>
+              <option value="bank1">Bank #1 (MTBL)</option>
+              <option value="bank2">Bank #2 (Islami Bank)</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div id="payBox" class="full paybox ghost">
+            <div class="payrow"><strong>Payment Instructions</strong><span class="hint">Copy details from here</span></div>
+            <div id="payContent"></div>
+          </div>
+
+          <div>
+            <label for="mtcn" id="mtcnLabel">MTCN / Txn ID *</label>
+            <input id="mtcn" required placeholder="e.g., 1234567890"/>
+          </div>
+          <div>
+            <label for="sender">Sender Name (Remittance) *</label>
+            <input id="sender" required placeholder="e.g., Michael Brown"/>
+          </div>
+          <div class="full">
+            <label for="billingPhone">Customer Mobile (Billing) *</label>
+            <input id="billingPhone" required placeholder="e.g., +1 937 555 0123"/>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 3: Shipping information -->
+      <section class="card">
+        <h2>③ Shipping Information</h2>
+        <div class="grid">
+          <div class="full">
+            <label for="fullName">Full Name *</label>
+            <input id="fullName" required placeholder="e.g., John A. Walker"/>
+          </div>
+          <div class="full">
+            <label for="phone">Phone *</label>
+            <input id="phone" required placeholder="e.g., +1 937 555 0123"/>
+          </div>
+          <div class="full">
+            <label for="email">Email (optional)</label>
+            <input id="email" type="email" placeholder="e.g., john@example.com"/>
+          </div>
+          <div class="full">
+            <label for="line1">Street Address *</label>
+            <input id="line1" required placeholder="e.g., 17 Allerton Road"/>
+          </div>
+          <div>
+            <label for="line2">Apt / Suite</label>
+            <input id="line2" placeholder="e.g., Apt 4B"/>
+          </div>
+          <div>
+            <label for="city">City *</label>
+            <input id="city" required placeholder="e.g., Dayton"/>
+          </div>
+          <div>
+            <label for="state">State/Province *</label>
+            <input id="state" required placeholder="e.g., Ohio"/>
+          </div>
+          <div>
+            <label for="zip">ZIP/Postal Code *</label>
+            <input id="zip" required placeholder="e.g., 45405"/>
+          </div>
+          <div class="full">
+            <label for="notes">Delivery Notes (optional)</label>
+            <textarea id="notes" placeholder="Gate code, leave at door, preferred delivery time, etc."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button type="submit" class="btn primary">Order Now</button>
+        <button type="button" class="btn ghost" id="copyBtn">Copy Order Text</button>
+      </section>
+
+      <section id="fallback" class="actions ghost">
+        <span class="hint warn">Popup blocked — send manually:</span>
+        <button type="button" class="btn ghost" id="sendN1">Send to 8801719276472</button>
+        <button type="button" class="btn ghost" id="sendN2">Send to 8801778141893</button>
+      </section>
+    </form>
+  </main>
+
+  <footer>© Amazing Vendor — Premium Quality Designer Clothing</footer>
+
+  <script>
+    const PHONE1 = "8801719276472";
+    const PHONE2 = "8801778141893";
+
+    const PAYMENT_INFO = {
+      western_union: { label: "MTCN *", lines: [["First Name","RAFSUN"],["Last Name","JANY"],["Street","Uttara"],["City","Dhaka"],["State","Dhaka"],["ZIP","1230"],["Country","Bangladesh"],["Phone","+880 16 6014 8611"]] },
+      moneygram:    { label: "Reference Number *", lines: [["First Name","RAFSUN"],["Last Name","JANY"],["Street","Uttara"],["City","Dhaka"],["State","Dhaka"],["ZIP","1230"],["Country","Bangladesh"],["Phone","+880 16 6014 8611"]] },
+      remitly:      { label: "Transfer ID *", lines: [["Receiver Name","MD RAFIQUL ISLAM"],["Delivery","Cash Pickup (or Bank Deposit)"],["Country","Bangladesh"],["City","Dhaka"]] },
+      bank1:        { label: "Bank Txn/Ref No. *", lines: [["Account Name","MD RAFIQUL ISLAM"],["Bank","Mutual Trust Bank (MTBL)"],["Branch","Shah Mukhdum Avenue, Uttara 1230, Dhaka"],["Account Number","01311002596393"],["Routing","145264222"],["SWIFT","MTBLBDDH"]] },
+      bank2:        { label: "Bank Txn/Ref No. *", lines: [["Account Name","NAZMUN NAHAR"],["Bank","Islami Bank Bangladesh Ltd."],["Account Number","20503830200573200"],["Branch","Sonargown Janapath, Uttara, Dhaka North 1230"],["Country","Bangladesh"]] },
+      other:        { label: "Txn/Ref No. *", lines: [] }
+    };
+
+    const gatewaySel = document.getElementById("gateway");
+    const payBox = document.getElementById("payBox");
+    const payContent = document.getElementById("payContent");
+    const mtcnLabel = document.getElementById("mtcnLabel");
+    gatewaySel.addEventListener("change", ()=>{
+      const cfg = PAYMENT_INFO[gatewaySel.value];
+      if(!cfg){ payBox.classList.add("ghost"); return; }
+      payBox.classList.remove("ghost");
+      mtcnLabel.textContent = cfg.label || "Txn/Ref No. *";
+      payContent.innerHTML = (cfg.lines||[]).map(([k,v])=>`<div class="payrow"><div>${k}</div><div><strong>${v}</strong></div></div>`).join("");
+    });
+
+    function formData(){
+      return {
+        fullName: document.getElementById("fullName").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        product: document.getElementById("product").value.trim(),
+        amount: document.getElementById("amount").value.trim(),
+        gateway: document.getElementById("gateway").value,
+        mtcn: document.getElementById("mtcn").value.trim(),
+        sender: document.getElementById("sender").value.trim(),
+        billingPhone: document.getElementById("billingPhone").value.trim(),
+        line1: document.getElementById("line1").value.trim(),
+        line2: document.getElementById("line2").value.trim(),
+        city: document.getElementById("city").value.trim(),
+        state: document.getElementById("state").value.trim(),
+        zip: document.getElementById("zip").value.trim(),
+        notes: document.getElementById("notes").value.trim()
+      };
+    }
+
+    function buildMessage(d){
+      const methodText = document.getElementById('gateway').selectedOptions[0]?.text || d.gateway;
+      const lines = [];
+      lines.push("AMAZING VENDOR — ORDER");
+      lines.push("——————————————");
+      lines.push("[Amount]");
+      lines.push(`Product: ${d.product}`);
+      lines.push(`Bill Amount: $${Number(d.amount||0).toFixed(2)}`);
+      lines.push("");
+      lines.push("[Billing]");
+      lines.push(`Method: ${methodText}`);
+      lines.push(`Txn/Ref: ${d.mtcn}`);
+      lines.push(`Sender: ${d.sender}`);
+      lines.push(`Customer Mobile: ${d.billingPhone}`);
+      lines.push("");
+      lines.push("[Shipping]");
+      lines.push(`Name: ${d.fullName}`);
+      lines.push(`Phone: ${d.phone}`);
+      if(d.email) lines.push(`Email: ${d.email}`);
+      lines.push(`Address: ${d.line1}${d.line2? ", "+d.line2:""}`);
+      lines.push(`City/State/ZIP: ${d.city}, ${d.state} ${d.zip}`);
+      if(d.notes) lines.push(`Notes: ${d.notes}`);
+      return lines.join("\\n");
+    }
+
+    function waURL(num, text){ return `https://wa.me/${num}?text=${encodeURIComponent(text)}`; }
+
+    const form = document.getElementById("orderForm");
+    const fallback = document.getElementById("fallback");
+    const btnN1 = document.getElementById("sendN1");
+    const btnN2 = document.getElementById("sendN2");
+
+    form.addEventListener("submit", (e)=>{
+      e.preventDefault();
+      if(!form.reportValidity()){ return; }
+      const d = formData();
+      const msg = buildMessage(d);
+      try{
+        const w1 = window.open(waURL(PHONE1, msg), "_blank");
+        setTimeout(()=>{
+          const w2 = window.open(waURL(PHONE2, msg), "_blank");
+          if(!w2){ fallback.classList.remove("ghost"); }
+        }, 400);
+        if(!w1){ fallback.classList.remove("ghost"); }
+      }catch(err){
+        console.warn(err);
+        fallback.classList.remove("ghost");
+      }
+    });
+
+    btnN1.addEventListener("click", ()=>{
+      const d = formData(); window.location.href = waURL(PHONE1, buildMessage(d));
+    });
+    btnN2.addEventListener("click", ()=>{
+      const d = formData(); window.location.href = waURL(PHONE2, buildMessage(d));
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", ()=>{
+      const txt = buildMessage(formData());
+      navigator.clipboard.writeText(txt).then(()=>alert("Copied order text!"));
+    });
+  </script>
+</body>
+</html>
